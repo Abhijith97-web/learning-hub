@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://zkuzmjxmedncmtpcizhm.supabase.co; img-src 'self' https://zkuzmjxmedncmtpcizhm.supabase.co data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Learning Hub</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div id="loading" class="loading">Loading…</div>
+  <div id="shell" class="shell" hidden>
+    <aside class="sidebar">
+      <p class="brand">Learning Hub</p>
+      <nav aria-label="Main">
+        <a href="#/home">Home</a>
+        <a href="#/profile">Profile</a>
+      </nav>
+      <button class="btn ghost" id="signout">Sign out</button>
+    </aside>
+    <main id="view" class="content" tabindex="-1"></main>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="vendor/supabase.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

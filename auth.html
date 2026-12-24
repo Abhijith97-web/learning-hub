@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src https://zkuzmjxmedncmtpcizhm.supabase.co; img-src 'self' https://zkuzmjxmedncmtpcizhm.supabase.co data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Sign in · Learning Hub</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body class="auth">
+  <main class="auth-card">
+    <p class="brand">Learning Hub</p>
+    <div id="message" class="message" role="alert" hidden></div>
+
+    <form id="login" data-view hidden>
+      <h1>Sign in</h1>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn">Sign in</button>
+      <button type="button" class="link" id="resend" hidden>Send the verification email again</button>
+      <p class="switch"><a href="#forgot">Forgot password?</a> · <a href="#register">Create an account</a></p>
+    </form>
+
+    <form id="register" data-view hidden>
+      <h1>Create your account</h1>
+      <label>Full name <input name="full_name" autocomplete="name" maxlength="120" required></label>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <label>Password <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Confirm password <input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p class="hint">At least 8 characters, with a letter and a number.</p>
+      <button class="btn">Create account</button>
+      <p class="switch"><a href="#login">I already have an account</a></p>
+    </form>
+
+    <form id="forgot" data-view hidden>
+      <h1>Reset your password</h1>
+      <label>Email <input name="email" type="email" autocomplete="email" required></label>
+      <button class="btn">Send reset link</button>
+      <p class="switch"><a href="#login">Back to sign in</a></p>
+    </form>
+
+    <form id="reset" data-view hidden>
+      <h1>Choose a new password</h1>
+      <label>New password <input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <label>Confirm password <input name="confirm" type="password" autocomplete="new-password" minlength="8" required></label>
+      <button class="btn">Save password</button>
+    </form>
+  </main>
+  <script src="vendor/supabase.js"></script>
+  <script type="module" src="js/auth-page.js"></script>
+</body>
+</html>
