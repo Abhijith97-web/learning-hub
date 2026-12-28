@@ -4,7 +4,6 @@ import { startRouter } from './router.js';
 import { dashboardView } from './views/dashboard.js';
 import { upcoming } from './views/upcoming.js';
 import { profileView } from './views/profile.js';
-import { exploreView } from './views/explore.js';
 import { toast } from './components/toast.js';
 import { friendlyError } from './utils/validate.js';
 
@@ -39,7 +38,7 @@ async function start() {
   const context = { user, profile, roles };
   await startRouter({
     home: (view) => dashboardView(view, context),
-    explore: exploreView,
+    explore: upcoming('Course Explorer', 4),
     learning: upcoming('My Learning', 6),
     planner: upcoming('Study Planner', 7),
     certificates: upcoming('Certificates', 9),
