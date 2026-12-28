@@ -1,7 +1,8 @@
 import * as auth from './services/auth.js';
 import { getProfile, getRoles } from './services/profile.js';
 import { startRouter } from './router.js';
-import { homeView } from './views/home.js';
+import { dashboardView } from './views/dashboard.js';
+import { upcoming } from './views/upcoming.js';
 import { profileView } from './views/profile.js';
 import { toast } from './components/toast.js';
 import { friendlyError } from './utils/validate.js';
@@ -27,9 +28,21 @@ async function start() {
   document.getElementById('loading').hidden = true;
   document.getElementById('shell').hidden = false;
 
+  const sidebar = document.querySelector('.sidebar');
+  const menu = document.getElementById('menu');
+  const setMenu = (open) => { sidebar.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
+  menu.addEventListener('click', () => setMenu(!sidebar.classList.contains('open')));
+  window.addEventListener('hashchange', () => setMenu(false));
+  sidebar.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
   const context = { user, profile, roles };
   await startRouter({
-    home: (view) => homeView(view, context),
+    home: (view) => dashboardView(view, context),
+    explore: upcoming('Course Explorer', 4),
+    learning: upcoming('My Learning', 6),
+    planner: upcoming('Study Planner', 7),
+    certificates: upcoming('Certificates', 9),
+    portfolio: upcoming('Portfolio', 10),
     profile: (view) => profileView(view, context),
   }, 'home', document.getElementById('view'), (error) => toast(friendlyError(error), true));
 }
