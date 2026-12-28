@@ -1,0 +1,26 @@
+-- Removes only the starter courses added by 003.
+delete from public.courses where url in (
+  'https://nptel.ac.in/courses/108105088',
+  'https://nptel.ac.in/courses/108102185',
+  'https://nptel.ac.in/courses/108105104',
+  'https://nptel.ac.in/courses/117103148',
+  'https://nptel.ac.in/courses/108106022',
+  'https://nptel.ac.in/courses/106105166?semester=jan2027',
+  'https://thebacnetinstitute.org/courses-overview/',
+  'https://thebacnetinstitute.org/press-releases/bacnet-international-announces-launch-of-new-course-on-the-bacnet-institute/',
+  'https://schneider.efrontlearning.com/catalog/view/course/id/126/title/Building%20Controls%20I:%20An%20Introduction%20to%20Building%20Controls',
+  'https://university.se.com/catalog/view/course/id/127/title/Building%20Controls%20II:%20Control%20Sensors',
+  'https://www.netacad.com/courses/networking-basics?courseLang=en-US',
+  'https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US',
+  'https://www.netacad.com/courses/python-essentials-1?courseLang=en-US',
+  'https://www.netacad.com/courses/industrial-cybersecurity?courseLang=en-US',
+  'https://www.netacad.com/courses/introduction-iot?courseLang=en-US',
+  'https://learn.microsoft.com/en-us/training/paths/student-intro-azure',
+  'https://learn.microsoft.com/en-us/training/paths/azure-fundamentals-describe-azure-architecture-services/',
+  'https://www.coursera.org/learn/introduction-to-building-management-system',
+  'https://discover.edx.org/xgs/course/cs50s-introduction-to-programming-with-python?hsLang=en',
+  'https://www.udemy.com/course/bms_fundamentals/',
+  'https://www.udemy.com/course/building-management-systems-principles-and-practices/',
+  'https://www.tridium.com/us/en/niagara-marketplace/tridium-university/niagara-4-analytics',
+  'https://niagara-community.com/UniversityHome'
+);
