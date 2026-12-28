@@ -2,10 +2,10 @@ import { el } from '../utils/safe-dom.js';
 import { loadFilterOptions, searchCourses } from '../services/catalogue.js';
 import { friendlyError } from '../utils/validate.js';
 
-const PRICE = { free: 'Free', conditional: 'Free with conditions', paid: 'Paid', unverified: 'Price not verified' };
-const LEVEL = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
-const DELIVERY = { self_paced: 'Self-paced', instructor_led: 'Instructor-led' };
-const CERT = { completion: 'Completion certificate', verified: 'Verified certificate', professional_exam: 'Certification exam' };
+export const PRICE = { free: 'Free', conditional: 'Free with conditions', paid: 'Paid', unverified: 'Price not verified' };
+export const LEVEL = { beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced' };
+export const DELIVERY = { self_paced: 'Self-paced', instructor_led: 'Instructor-led' };
+export const CERT = { completion: 'Completion certificate', verified: 'Verified certificate', professional_exam: 'Certification exam' };
 const RECHECK_AFTER_DAYS = 180;
 
 // Kept while the app is open, so filters survive moving between pages.
@@ -39,7 +39,7 @@ function courseCard(course) {
   ].filter(Boolean);
   return el('article', { className: 'card course' },
     el('p', { className: 'course-provider', textContent: [course.providers?.name, course.course_categories?.name].filter(Boolean).join(' · ') }),
-    el('h2', { textContent: course.title }),
+    el('h2', {}, el('a', { href: `#/course/${course.id}`, textContent: course.title })),
     el('p', { textContent: course.description || '' }),
     el('div', { className: 'chips' }, ...tags.map((textContent) => el('span', { className: 'chip', textContent }))),
     el('p', { className: `price price-${course.price_type}`, textContent: PRICE[course.price_type] }),
@@ -47,7 +47,8 @@ function courseCard(course) {
     el('p', { className: stale ? 'due late' : 'due', textContent: stale
       ? 'Details need re-checking on the provider page'
       : `Checked ${checked.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` }),
-    course.url ? el('a', { className: 'btn course-link', href: course.url, target: '_blank', rel: 'noopener noreferrer',
+    el('a', { className: 'btn course-details', href: `#/course/${course.id}`, textContent: 'View details', 'aria-label': `View details of ${course.title}` }),
+    course.url ? el('a', { className: 'course-link', href: course.url, target: '_blank', rel: 'noopener noreferrer',
       textContent: 'Open official page', 'aria-label': `Open official page for ${course.title} (new tab)` }) : null);
 }
 
