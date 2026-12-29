@@ -81,3 +81,8 @@ summary{cursor:pointer;font-weight:600;padding:.3rem 0}
 .course progress{width:100%}
 .notes{white-space:pre-line;overflow-wrap:anywhere}
 .link.danger{color:#b42318}
+.card.wide{max-width:none;margin-bottom:1rem}
+.target{display:flex;flex-direction:column;gap:.3rem;padding:.7rem 0;border-bottom:1px solid var(--line)}
+.target progress{width:100%}
+.day h3{margin:1rem 0 .2rem;font-size:.95rem}
+.row-actions{display:flex;flex-wrap:wrap;gap:1rem}
