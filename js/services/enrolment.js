@@ -17,7 +17,7 @@ export async function getEnrolment(userId, courseId) {
 
 export async function listMyLearning() {
   const [list, totals] = await Promise.all([
-    db.from('enrolments').select('id, status, progress, start_date, target_date, completed_date, notes, created_at, courses(id, title, url, status, provider_label, providers(name), course_categories(name))')
+    db.from('enrolments').select('id, status, progress, start_date, target_date, completed_date, notes, created_at, courses(id, title, url, status, is_hosted, provider_label, providers(name), course_categories(name))')
       .order('created_at', { ascending: false }),
     db.from('enrolment_study_totals').select('enrolment_id, total_minutes, last_studied_on'),
   ]);
