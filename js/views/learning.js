@@ -1,5 +1,6 @@
 import { el } from '../utils/safe-dom.js';
 import { listMyLearning, updateEnrolment, removeEnrolment, addOwnCourse, listCategories } from '../services/enrolment.js';
+import { listBookmarks } from '../services/learn.js';
 import { toast } from '../components/toast.js';
 import { friendlyError } from '../utils/validate.js';
 import { shortDate, duration } from '../utils/dates.js';
@@ -118,6 +119,7 @@ function courseCard(row, reload) {
     dates ? el('p', { className: 'due', textContent: dates }) : null,
     row.notes ? el('p', { className: 'notes', textContent: row.notes }) : null,
     el('details', {}, el('summary', { textContent: 'Update' }), form, remove),
+    course.is_hosted ? el('a', { className: 'btn course-details', href: `#/learn/${course.id}`, textContent: 'Open lessons' }) : null,
     course.url ? el('a', { className: 'course-link', href: course.url, target: '_blank', rel: 'noopener noreferrer', textContent: 'Open course page (new tab)' }) : null);
 }
 
@@ -148,4 +150,13 @@ export async function learningView(view, param) {
     addForm(categories, param === 'add', reloadAll),
     el('div', { className: 'filters' }, field('Show', filter)), count, grid);
   await reload();
+
+  const saved = await listBookmarks();
+  const links = saved.map((row) => {
+    if (row.courses) return el('li', {}, el('a', { href: `#/course/${row.courses.id}`, textContent: row.courses.title }));
+    const module = row.lessons?.course_modules;
+    return module ? el('li', {}, el('a', { href: `#/learn/${module.course_id}/${row.lessons.id}`, textContent: row.lessons.title }),
+      el('span', { className: 'due', textContent: module.courses?.title || '' })) : null;
+  }).filter(Boolean);
+  if (links.length) view.append(el('section', { className: 'card wide' }, el('h2', { textContent: 'Bookmarks' }), el('ul', { className: 'list' }, ...links)));
 }

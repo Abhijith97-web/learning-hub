@@ -1,5 +1,6 @@
 import { el } from '../utils/safe-dom.js';
 import { getCourse, getEnrolment, addToMyLearning } from '../services/enrolment.js';
+import { bookmarkButton } from '../components/bookmark.js';
 import { toast } from '../components/toast.js';
 import { friendlyError } from '../utils/validate.js';
 import { PRICE, LEVEL, DELIVERY, CERT } from './explore.js';
@@ -25,7 +26,8 @@ export async function courseView(view, id, { user }) {
   const action = el('div', { role: 'status' });
   const showAction = () => {
     if (enrolment) {
-      action.replaceChildren(el('strong', { textContent: `✓ In My Learning (${STATUS[enrolment.status]}, ${enrolment.progress}%)` }));
+      action.replaceChildren(el('strong', { textContent: `✓ In My Learning (${STATUS[enrolment.status]}, ${enrolment.progress}%)` }),
+        ...(course.is_hosted ? [' ', el('a', { className: 'btn', href: `#/learn/${course.id}`, textContent: 'Open lessons' })] : []));
       return;
     }
     if (course.status !== 'published') {
@@ -48,6 +50,7 @@ export async function courseView(view, id, { user }) {
     action.replaceChildren(button);
   };
   showAction();
+  const bookmark = await bookmarkButton('course_id', course.id);
 
   const checked = course.verified_at
     ? new Date(course.verified_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -71,7 +74,7 @@ export async function courseView(view, id, { user }) {
     el('section', { className: 'card' },
       el('p', { textContent: course.status === 'private' ? 'You added this course. Only you can see it.' : course.description || 'No description yet.' }),
       course.price_note ? el('p', { className: 'due', textContent: course.price_note }) : null,
-      el('div', { className: 'detail-actions' }, action,
+      el('div', { className: 'detail-actions' }, action, bookmark,
         course.url ? el('a', { href: course.url, target: '_blank', rel: 'noopener noreferrer', textContent: 'Open official page (new tab)' }) : null)),
     section('Course facts', el('dl', { className: 'facts' }, ...facts.map(([term, value]) =>
       el('div', {}, el('dt', { textContent: term }), el('dd', { textContent: value || 'Not stated' }))))),
