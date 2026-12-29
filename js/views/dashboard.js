@@ -69,7 +69,7 @@ export async function dashboardView(view, context) {
   const byStatus = card('Courses by status', data.enrolments.length
     ? barList({ label: 'Courses by status', columns: ['Status', 'Courses'],
       data: statuses.map(([key, label]) => ({ label, value: data.enrolments.filter((e) => e.status === key).length })) })
-    : empty('You have not added any courses yet. Course Explorer arrives in the next phase.'));
+    : empty('You have not added any courses yet. Add one from Course Explorer.'));
 
   const deadlines = card('Upcoming deadlines', data.deadlines.length
     ? el('ul', { className: 'list' }, ...data.deadlines.map((d) => deadlineRow(d, today)))
