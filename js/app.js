@@ -7,6 +7,7 @@ import { profileView } from './views/profile.js';
 import { exploreView } from './views/explore.js';
 import { courseView } from './views/course.js';
 import { learningView } from './views/learning.js';
+import { learnView } from './views/learn.js';
 import { plannerView } from './views/planner.js';
 import { toast } from './components/toast.js';
 import { friendlyError } from './utils/validate.js';
@@ -45,6 +46,7 @@ async function start() {
     explore: exploreView,
     course: (view, id) => courseView(view, id, context),
     learning: learningView,
+    learn: (view, param) => learnView(view, param, context),
     planner: (view) => plannerView(view, context),
     certificates: upcoming('Certificates', 9),
     portfolio: upcoming('Portfolio', 10),

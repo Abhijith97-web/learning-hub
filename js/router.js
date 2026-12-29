@@ -1,9 +1,11 @@
 // Hash routes, because GitHub Pages cannot rewrite URLs.
 export function startRouter(routes, fallback, view, onError) {
   async function render() {
-    const [name, param] = location.hash.replace(/^#\//, '').split('/');
+    const [name, ...rest] = location.hash.replace(/^#\//, '').split('/');
+    const param = rest.join('/');
     const key = Object.hasOwn(routes, name) ? name : fallback;
-    const section = key === 'course' ? 'explore' : key; // details belong to the Explorer menu item
+    // Detail pages belong to a menu item.
+    const section = { course: 'explore', learn: 'learning' }[key] || key;
     document.querySelectorAll('nav a').forEach((a) => {
       if (a.getAttribute('href') === `#/${section}`) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
