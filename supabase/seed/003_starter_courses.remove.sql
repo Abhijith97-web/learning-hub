@@ -23,4 +23,4 @@ delete from public.courses where url in (
   'https://www.udemy.com/course/building-management-systems-principles-and-practices/',
   'https://www.tridium.com/us/en/niagara-marketplace/tridium-university/niagara-4-analytics',
   'https://niagara-community.com/UniversityHome'
-);
+) and status <> 'private';
