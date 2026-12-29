@@ -70,7 +70,8 @@ export async function exploreView(view) {
   const count = el('p', { className: 'hint', role: 'status' });
   const grid = el('div', { className: 'courses' });
   const more = el('button', { type: 'button', className: 'btn', textContent: 'Show more', hidden: true });
-  view.replaceChildren(el('h1', { textContent: 'Course Explorer' }), form, count, grid, more);
+  view.replaceChildren(el('h1', { textContent: 'Course Explorer' }),
+    el('p', {}, "Can't find your course? ", el('a', { href: '#/learning/add', textContent: 'Add your own course' })), form, count, grid, more);
 
   let shown = 0;
   let latest = 0;

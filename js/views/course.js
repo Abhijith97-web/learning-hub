@@ -66,10 +66,10 @@ export async function courseView(view, id, { user }) {
 
   view.replaceChildren(el('div', { className: 'detail' },
     back(),
-    el('p', { className: 'course-provider', textContent: [course.providers?.name, course.course_categories?.name].filter(Boolean).join(' · ') }),
+    el('p', { className: 'course-provider', textContent: [course.provider_label || course.providers?.name, course.course_categories?.name].filter(Boolean).join(' · ') }),
     el('h1', { textContent: course.title }),
     el('section', { className: 'card' },
-      el('p', { textContent: course.description || 'No description yet.' }),
+      el('p', { textContent: course.status === 'private' ? 'You added this course. Only you can see it.' : course.description || 'No description yet.' }),
       course.price_note ? el('p', { className: 'due', textContent: course.price_note }) : null,
       el('div', { className: 'detail-actions' }, action,
         course.url ? el('a', { href: course.url, target: '_blank', rel: 'noopener noreferrer', textContent: 'Open official page (new tab)' }) : null)),
