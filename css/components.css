@@ -73,3 +73,11 @@ a.btn{display:inline-block}
 .facts dd{margin:0;font-weight:600}
 .detail .card{max-width:none}
 .syllabus{white-space:pre-line}
+.add-own{max-width:none;margin-bottom:1rem}
+summary{cursor:pointer;font-weight:600;padding:.3rem 0}
+.filters textarea,.filters input[type=text],.filters input[type=url],.filters input[type=number],.filters input[type=date]{width:100%;margin:0;padding:.55rem .6rem;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:1rem;background:#fff;color:var(--ink)}
+.filters textarea{resize:vertical}
+.course details .filters{grid-template-columns:1fr;margin:.6rem 0}
+.course progress{width:100%}
+.notes{white-space:pre-line;overflow-wrap:anywhere}
+.link.danger{color:#b42318}
