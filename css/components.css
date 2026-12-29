@@ -86,3 +86,15 @@ summary{cursor:pointer;font-weight:600;padding:.3rem 0}
 .target progress{width:100%}
 .day h3{margin:1rem 0 .2rem;font-size:.95rem}
 .row-actions{display:flex;flex-wrap:wrap;gap:1rem}
+.learn{display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);gap:1rem;align-items:start}
+.outline h2{font-size:.9rem;margin:1rem 0 .3rem}
+.outline ul{list-style:none;margin:0;padding:0}
+.outline a{display:block;padding:.4rem .5rem;border-radius:8px;text-decoration:none;color:var(--ink)}
+.outline a[aria-current=page]{background:#e8f0fc;font-weight:700}
+.outline progress{width:100%}
+.lesson-body{white-space:pre-line;overflow-wrap:anywhere;line-height:1.65}
+.video{width:100%;aspect-ratio:16/9;border:0;border-radius:8px}
+.question{border:1px solid var(--line);border-radius:8px;margin:0 0 .8rem;padding:.6rem .9rem}
+.question .check{display:flex;gap:.5rem;align-items:center;margin:.3rem 0}
+.pager{display:flex;justify-content:space-between;margin-top:1.2rem}
+@media (max-width:760px){.learn{grid-template-columns:1fr}}
